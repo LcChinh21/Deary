@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch - Discover</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#005049",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#181c1e",
+                        "primary-container": "#d6bcfa",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#91d3c8",
+                        "primary-fixed-dim": "#d5bbf9",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eef1f3",
+                        "on-primary-container": "#5e497e",
+                        "on-secondary-fixed": "#00201c",
+                        "surface": "#f7fafc",
+                        "secondary-container": "#acefe4",
+                        "surface-dim": "#d7dadc",
+                        "on-surface-variant": "#4a454e",
+                        "tertiary-fixed": "#ffdbca",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-fixed": "#eddcff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f1f4f6",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#eabea8",
+                        "secondary": "#246960",
+                        "on-tertiary-fixed-variant": "#5f402f",
+                        "on-secondary-container": "#2b6f66",
+                        "surface-bright": "#f7fafc",
+                        "outline": "#7b757f",
+                        "on-primary-fixed": "#250f43",
+                        "on-background": "#181c1e",
+                        "inverse-primary": "#d5bbf9",
+                        "secondary-fixed": "#acefe4",
+                        "surface-tint": "#6a548a",
+                        "outline-variant": "#ccc4cf",
+                        "tertiary": "#795745",
+                        "on-tertiary-fixed": "#2d1508",
+                        "primary": "#6a548a",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e5e9eb",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container": "#ebeef0",
+                        "on-tertiary-container": "#6c4c3a",
+                        "tertiary-fixed-dim": "#eabda7",
+                        "background": "#f7fafc",
+                        "inverse-surface": "#2d3133",
+                        "on-primary-fixed-variant": "#513c71"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "40px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "container-margin": "20px",
+                        "xs": "4px",
+                        "xl": "64px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Outfit"],
+                        "caption-handwritten": ["Be Vietnam Pro"],
+                        "headline-lg-mobile": ["Outfit"],
+                        "display-lg": ["Outfit"],
+                        "headline-lg": ["Outfit"],
+                        "label-sm": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "caption-handwritten": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600&amp;family=Outfit:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-sm transition-all duration-300">
+<div class="flex justify-between items-center w-full px-container-margin py-base max-w-screen-xl mx-auto">
+<!-- Brand -->
+<div class="font-display-lg text-headline-lg-mobile text-primary dark:text-primary-fixed-dim tracking-tight">
+                Stitch
+            </div>
+<!-- Web Navigation (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-md">
+<a class="text-on-surface-variant hover:opacity-80 transition-opacity duration-200 font-label-sm text-label-sm flex items-center gap-2" href="index.html">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+                    Journal
+                </a>
+<a class="text-primary font-bold flex items-center gap-2 bg-primary-container/20 px-4 py-2 rounded-full" href="discover.html">
+<span class="material-symbols-outlined" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+                    Discover
+                </a>
+<a class="text-on-surface-variant hover:opacity-80 transition-opacity duration-200 font-label-sm text-label-sm flex items-center gap-2" href="profile.html">
+<span class="material-symbols-outlined" data-icon="temp_preserve">temp_preferences_custom</span>
+                    Memories
+                </a>
+<a class="text-on-surface-variant hover:opacity-80 transition-opacity duration-200 font-label-sm text-label-sm flex items-center gap-2" href="#">
+<span class="material-symbols-outlined" data-icon="style">style</span>
+                    Studio
+                </a>
+</nav>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-sm text-on-surface-variant">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-high hover:opacity-80 transition-opacity duration-200 active:scale-95 ease-out">
+<span class="material-symbols-outlined" data-icon="add_a_photo">add_a_photo</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container-high hover:opacity-80 transition-opacity duration-200 active:scale-95 ease-out">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas (Discovery Feed) -->
+<main class="w-full max-w-[1024px] mx-auto px-container-margin pt-md pb-[120px] md:pb-xl">
+<!-- Section Header (Subtle) -->
+<div class="mb-lg mt-sm flex items-center justify-between">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Community Stitches</h1>
+<button class="font-label-sm text-label-sm text-primary flex items-center gap-xs hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[18px]" data-icon="tune">tune</span> Filter
+            </button>
+</div>
+<!-- Staggered Feed Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-md gap-y-xl">
+<!-- Card 1 -->
+<article class="flex flex-col group">
+<!-- Rounded Square Photo Area -->
+<div class="relative w-full aspect-square rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(106,84,138,0.08)] ring-1 ring-inset ring-white bg-surface-container-highest transition-transform duration-300 group-hover:shadow-[0_12px_40px_rgba(106,84,138,0.12)]">
+<img alt="Cozy workspace flatlay" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A bright, airy flatlay photograph of a carefully arranged cozy workspace on a smooth white surface. Elements include a warm peach-toned ceramic mug filled with tea, a delicate sprig of dried eucalyptus, and a beautifully textured linen notebook. The lighting is soft and diffused, creating minimal shadows and evoking a calm, productive, and aesthetically pleasing mood. Colors rely heavily on soft mint, peach, and crisp whites to fit a modern digital scrapbook aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMP3Cb-Bc23o-tIQijCpBHq2de0DKpWJgsXg3avdAWkRLZ1IlPRs7Ycw61gZ8dJY9JFC8xiG4iNNFFU_ZlMITNeY_DTnhFhMsB8GURCZIXSLQTIkwX9ot40ixbs9KLPd8bmzu2FKp2wXH35PD43f0LEoJ2gXtsAkkURTZtdAgZ4n8E9VeqKAwQ8JS1IENeMgiOHToZwQwpbVV_z9DXWOlunJ5rJ7VpeTCsBsl3PB3RVD-MCWX1EAox1hFuzbOGvZE6Un4AIVulOSo"/>
+<!-- Glassmorphic User Overlay -->
+<div class="absolute bottom-md left-md flex items-center gap-sm bg-surface/70 backdrop-blur-md px-sm py-xs rounded-full shadow-sm ring-1 ring-white/50">
+<img alt="User avatar" class="w-6 h-6 rounded-full object-cover" data-alt="A small, circular profile picture showing a smiling young woman with warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKqk6oa9xYdpRWPjAdnJdvE-MpPXLdNLElQmH6odhVKYkUBD95QKgISiWzJCNSL-cYX3vhSWqtbXGwzTyVs7aIWpBr4gn2W_6FgjM-i-_oawxk7S8gyyQIAlTiyECTf0PZBWsQ835jGfzO6X-BQzhA1LpU9-Y0XQ9sH-gF7mHi4ppJ25u7sQvZNf1fPmqneJZwR42miHU4yLgcNg-9NFHfTKTrQTb1FJM91Exc4E8mUSoL6cLQZWqoxJ3IbPOjORJm7t0aSd3inMQ"/>
+<span class="font-label-sm text-label-sm text-on-surface">@emily_creates</span>
+</div>
+<!-- Interaction Overlay -->
+<button class="absolute top-md right-md w-10 h-10 flex items-center justify-center bg-surface/50 backdrop-blur-md rounded-full text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 transition-all duration-200 shadow-sm">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<!-- Handwritten Caption -->
+<div class="mt-sm px-xs">
+<p class="font-caption-handwritten text-caption-handwritten text-on-surface-variant leading-relaxed">
+                        Sunday mornings are for resetting. Fresh tea, new pages, and slow thoughts. 🌿✨
+                    </p>
+<div class="mt-xs flex gap-xs">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container/30 text-secondary font-label-sm text-[10px]">#mindful</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-tertiary-container/30 text-tertiary font-label-sm text-[10px]">#workspace</span>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="flex flex-col group md:mt-xl">
+<!-- Rounded Square Photo Area -->
+<div class="relative w-full aspect-square rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(106,84,138,0.08)] ring-1 ring-inset ring-white bg-surface-container-highest transition-transform duration-300 group-hover:shadow-[0_12px_40px_rgba(106,84,138,0.12)]">
+<img alt="Abstract floral arrangement" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A macro, softly focused photograph of a single delicate pink flower blooming against a muted, blurred background. The depth of field is incredibly shallow, creating a dreamy, ethereal effect with large, soft circular bokeh highlights. The color palette focuses on pastel pinks, buttery yellows, and soft warm light. The mood is intimate, gentle, and highly romantic, perfectly suited for a deeply personal memory keeper." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx8QlunY-_7fAVJytIcQQ_py24dihJBLl_b0ot72sxy8zxVu2VMnLbFA8OBMzMbjcDCaju4Ip_D2mDWYrRWcgYyb5Tf-QIxxdZoFdeH8xIK9q3v2wZO-1YDldYt3jHJkEL9iOWgmClh4r1J2MM3_kVqlIKhEDXh0ZVmLeYp0QWRwezCcM62-X7kshm-E68tb8MnoALbaJ7sVgOMdKxhEwGLvY2dsNszqRPbDQ0YxUjxPTppnwQc6eL28eGTsH3fLQXagv5Tjf_Jc4"/>
+<!-- Glassmorphic User Overlay -->
+<div class="absolute bottom-md left-md flex items-center gap-sm bg-surface/70 backdrop-blur-md px-sm py-xs rounded-full shadow-sm ring-1 ring-white/50">
+<img alt="User avatar" class="w-6 h-6 rounded-full object-cover" data-alt="A small, circular profile picture of a person looking out over a landscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDePamYeSB-ak0hg5_EZfUD1GkRfj7lwpqgMuiAjmmxNlua_5-0i2fwDAaydaP9bVR3unu9PIFguIb91GaZXEr-_iO9AbAocDD1Bxl0iQmq9AwlFdf5efhB4Ei7Rjy2E-L0KFOFKEMaZEHGVEiHgOrXWtVnL9IZUs-vBBwlwktnxn0NRI-Vi_sMuI7NMQS6ohE1iC34rp8G_9B4NbGHWmaXxf7wE1h4TZutVaVunnH81AEoM5tByx0s8boIqT7cRjOKnDEyA7v0u4"/>
+<span class="font-label-sm text-label-sm text-on-surface">@wander_soul</span>
+</div>
+<!-- Interaction Overlay -->
+<button class="absolute top-md right-md w-10 h-10 flex items-center justify-center bg-surface/50 backdrop-blur-md rounded-full text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 transition-all duration-200 shadow-sm">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<!-- Handwritten Caption -->
+<div class="mt-sm px-xs">
+<p class="font-caption-handwritten text-caption-handwritten text-on-surface-variant leading-relaxed">
+                        Found this little beauty on my walk today. Sometimes you just have to stop and look closer. 🌸
+                    </p>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="flex flex-col group">
+<!-- Rounded Square Photo Area -->
+<div class="relative w-full aspect-square rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(106,84,138,0.08)] ring-1 ring-inset ring-white bg-surface-container-highest transition-transform duration-300 group-hover:shadow-[0_12px_40px_rgba(106,84,138,0.12)]">
+<img alt="Coffee shop interior" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A warm, candid photograph of a stylish coffee shop interior captured with a slightly vintage, film-like quality. Two friends are visible in the background, softly blurred out of focus, sharing a laugh. In the crisp foreground rests a beautiful cappuccino with latte art on a textured wooden table. The lighting is a mix of natural window light and warm incandescent bulbs overhead. The overall color scheme emphasizes warm tertiary tones and soft pastel accents, conveying a cozy, social nostalgia." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpLKtmFWkmSSiaW9MUZfFuZeWOM826yzRpVhYyIDgvWVjQZJmBVQYkXd0O1se4c3vONIfsWdUocN543MJBA6J9tYyzvEMLciqPseoBhqjTdbuWl7_oq-_E_k9s-WsGZAFBzhQBfyCzQnP4ISg86Pa-jTj9fqHenpcvk-pIOmYYALOB6yugruVbjjsjeh6ARSdmcanspznhmpQCerCvuIO7qI8cMPbPjbTsTduUrwNP7nMpY3VDPEmMyxczXWu4IQs1aVHW4XPen7o"/>
+<!-- Glassmorphic User Overlay -->
+<div class="absolute bottom-md left-md flex items-center gap-sm bg-surface/70 backdrop-blur-md px-sm py-xs rounded-full shadow-sm ring-1 ring-white/50">
+<img alt="User avatar" class="w-6 h-6 rounded-full object-cover" data-alt="A small, circular profile picture of an individual wearing a beanie." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwJOnUVnpZy0lb_S8rgvXZoL0TLlNhIwEdZe8nLOJNb0bWu9l3s3U1q5-Tz3Pjb4_g7OAGuqyp2LHLnc-O7S1zLq1bw_Ovo3IJ6hqjO6NV0sUDPvlTiXeDLaqPGLabtjEYaU6be9g_tCkaXeJowmJlJlYFduCsLtEBxDZmtxPQgZjyAltQwzkoH8vh1Qvu8bWRiim9eUZOowdWmHg0GDMEuAh13N6uov001I1Rn_Txy5DCdQIyUI0SiH1gFwuS1GAT7OAePY-vx4U"/>
+<span class="font-label-sm text-label-sm text-on-surface">@local_lens</span>
+</div>
+<!-- Interaction Overlay -->
+<button class="absolute top-md right-md w-10 h-10 flex items-center justify-center bg-surface/50 backdrop-blur-md rounded-full text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 transition-all duration-200 shadow-sm">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<!-- Handwritten Caption -->
+<div class="mt-sm px-xs">
+<p class="font-caption-handwritten text-caption-handwritten text-on-surface-variant leading-relaxed">
+                        Our favorite corner booth was open. Perfect afternoon catch-up. ☕️
+                    </p>
+<div class="mt-xs flex gap-xs">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container/30 text-primary font-label-sm text-[10px]">#friends</span>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="flex flex-col group md:mt-xl">
+<!-- Rounded Square Photo Area -->
+<div class="relative w-full aspect-square rounded-[24px] overflow-hidden shadow-[0_8px_30px_rgba(106,84,138,0.08)] ring-1 ring-inset ring-white bg-surface-container-highest transition-transform duration-300 group-hover:shadow-[0_12px_40px_rgba(106,84,138,0.12)]">
+<img alt="Art supplies and notebook" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="An overhead, meticulously arranged photograph of artist tools on a soft, light lavender surface. The composition includes tubes of pastel acrylic paint, a worn wooden palette, and a sketchbook filled with abstract brush strokes. The lighting is bright and even, highlighting the tactile textures of the thick paint and the rough grain of the paper. The aesthetic is highly creative, slightly messy but beautifully curated, fitting the 'Studio' vibe of a digital creation space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9WhWRaZ3OHqDijymJ6ewcjYJLMapndi7Ds3eN_bP46QKPHvO9hg9SK7KjVCxkO33bVKZPfoguhtrkA2xmVY7X82wWEwGDIQsswnscrQmppvRFwn4mkA_M9dMNKml0N7seECJ6aVD9-Up4kYmnFNmuf6BnFp0wWXpJQoEWDOMaYXTeWpZKeAnOxjp4ztY_roRbQj44XoYPLdsdYbk_HgI056jDN2GKSmdRl0HsAS9xy7u28UE6mJ0Vcw2mlL5Zt-kwx8Zon-m3qgA"/>
+<!-- Glassmorphic User Overlay -->
+<div class="absolute bottom-md left-md flex items-center gap-sm bg-surface/70 backdrop-blur-md px-sm py-xs rounded-full shadow-sm ring-1 ring-white/50">
+<img alt="User avatar" class="w-6 h-6 rounded-full object-cover" data-alt="A small, circular profile picture of someone holding a camera." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwSFtAzGcReVy3OPy1AmMhAf8LDhT4C3BHBdwGtXlp01w5KEwdv1UP2Z3vGVwV0VydKzU1G-U1yOKuDkWjhKZxc3FZJwCKay73Z9_BmcAhuhCsIeTd5REKpieW8jv6fWmYB1pju3-BbEbm319ibzKo1TPe4bAjBoXumaztHhbodd3vFdlZbmaZUO3JFpFysM33jBpvww3h1AcM9E1Lr15lin_RdZHIbJo9yasYYM0mwJ17RI59IlAMPXnhZnIQm_WOUeGIvQ0Oq-g"/>
+<span class="font-label-sm text-label-sm text-on-surface">@art_by_sarah</span>
+</div>
+<!-- Interaction Overlay -->
+<button class="absolute top-md right-md w-10 h-10 flex items-center justify-center bg-surface/50 backdrop-blur-md rounded-full text-on-surface hover:bg-primary-container hover:text-on-primary-container hover:scale-105 transition-all duration-200 shadow-sm">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<!-- Handwritten Caption -->
+<div class="mt-sm px-xs">
+<p class="font-caption-handwritten text-caption-handwritten text-on-surface-variant leading-relaxed">
+                        Mixing new palettes for the spring collection. The lavender is speaking to me today. 🎨
+                    </p>
+</div>
+</article>
+</div>
+<!-- Loading Stitch Indicator (Themed Progress) -->
+<div class="mt-xl flex justify-center py-lg">
+<div class="flex items-center gap-2 text-primary opacity-60">
+<span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+<span class="w-2 h-2 rounded-full bg-current animate-pulse" style="animation-delay: 150ms;"></span>
+<span class="w-2 h-2 rounded-full bg-current animate-pulse" style="animation-delay: 300ms;"></span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-sm pb-safe bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-[0_-4px_12px_rgba(106,84,138,0.05)] rounded-t-[24px]">
+<!-- Inactive Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors active:scale-90 transition-transform duration-200 font-label-sm text-label-sm" href="index.html">
+<span class="material-symbols-outlined mb-1" data-icon="auto_stories">auto_stories</span>
+            Journal
+        </a>
+<!-- Active Tab (Discover) -->
+<a class="flex flex-col items-center justify-center bg-primary-container/40 text-on-primary-container rounded-full px-5 py-1.5 active:scale-90 transition-transform duration-200 font-label-sm text-label-sm" href="discover.html">
+<span class="material-symbols-outlined mb-1" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+            Discover
+        </a>
+<!-- Inactive Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors active:scale-90 transition-transform duration-200 font-label-sm text-label-sm" href="profile.html">
+<span class="material-symbols-outlined mb-1" data-icon="temp_preserve">temp_preferences_custom</span>
+            Memories
+        </a>
+<!-- Inactive Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors active:scale-90 transition-transform duration-200 font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="style">style</span>
+            Studio
+        </a>
+</nav>
+<script src=" https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2\></script><script src=\supabase-client.js\></script><script src=\app.js\></script></body></html>

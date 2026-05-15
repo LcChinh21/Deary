@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch - Capture</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Essential utility for Material Symbols */
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom scrollbar hiding for cleaner UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-fixed-variant": "#5f402f",
+                      "tertiary-fixed": "#ffdbca",
+                      "surface-bright": "#f7fafc",
+                      "outline-variant": "#ccc4cf",
+                      "surface": "#f7fafc",
+                      "surface-container-low": "#f1f4f6",
+                      "secondary-container": "#acefe4",
+                      "on-primary-container": "#5e497e",
+                      "inverse-on-surface": "#eef1f3",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container": "#ebeef0",
+                      "secondary-fixed-dim": "#91d3c8",
+                      "primary-container": "#d6bcfa",
+                      "on-surface-variant": "#4a454e",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e5e9eb",
+                      "on-tertiary-container": "#6c4c3a",
+                      "on-background": "#181c1e",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-highest": "#e0e3e5",
+                      "on-surface": "#181c1e",
+                      "on-error": "#ffffff",
+                      "tertiary": "#795745",
+                      "on-tertiary-fixed": "#2d1508",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#d7dadc",
+                      "primary": "#6a548a",
+                      "outline": "#7b757f",
+                      "tertiary-fixed-dim": "#eabda7",
+                      "primary-fixed-dim": "#d5bbf9",
+                      "on-error-container": "#93000a",
+                      "secondary": "#246960",
+                      "primary-fixed": "#eddcff",
+                      "inverse-primary": "#d5bbf9",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#005049",
+                      "on-primary-fixed-variant": "#513c71",
+                      "on-secondary-fixed": "#00201c",
+                      "surface-tint": "#6a548a",
+                      "on-primary-fixed": "#250f43",
+                      "inverse-surface": "#2d3133",
+                      "secondary-fixed": "#acefe4",
+                      "tertiary-container": "#eabea8",
+                      "on-secondary-container": "#2b6f66",
+                      "background": "#f7fafc"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "64px",
+                      "md": "24px",
+                      "gutter": "16px",
+                      "base": "8px",
+                      "sm": "12px",
+                      "xs": "4px",
+                      "lg": "40px",
+                      "container-margin": "20px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Outfit"
+                      ],
+                      "label-sm": [
+                              "Be Vietnam Pro"
+                      ],
+                      "body-md": [
+                              "Outfit"
+                      ],
+                      "headline-lg": [
+                              "Outfit"
+                      ],
+                      "caption-handwritten": [
+                              "Be Vietnam Pro"
+                      ],
+                      "headline-lg-mobile": [
+                              "Outfit"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "caption-handwritten": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background h-screen w-full overflow-hidden flex justify-center">
+<!-- Mobile Container (Max Width for Web Viewing) -->
+<main class="w-full max-w-md h-full flex flex-col relative px-gutter pt-gutter pb-xl shadow-[0_0_40px_rgba(106,84,138,0.05)] bg-surface-container-lowest">
+<!-- Top Application Bar (Absolute over Viewfinder for Task Focus) -->
+<header class="absolute top-gutter left-gutter right-gutter z-20 flex justify-between items-start pt-base px-sm">
+<!-- Close Action -->
+<button id="close-btn" aria-label="Close Camera" class="bg-surface/80 backdrop-blur-xl w-10 h-10 rounded-full flex items-center justify-center text-on-surface shadow-sm active:scale-95 transition-transform duration-150 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<!-- Top Right Cluster -->
+<div class="flex items-center gap-sm">
+<!-- Real-time Clock Pill -->
+<div class="bg-surface/80 backdrop-blur-xl px-sm py-base rounded-full shadow-sm flex items-center gap-xs">
+<span class="font-label-sm text-label-sm text-on-surface tracking-widest">14:28</span>
+</div>
+<!-- Flash Toggle -->
+<button aria-label="Toggle Flash" class="bg-surface/80 backdrop-blur-xl w-10 h-10 rounded-full flex items-center justify-center text-on-surface shadow-sm active:scale-95 transition-transform duration-150 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">flash_off</span>
+</button>
+</div>
+</header>
+<!-- Main Viewfinder Area -->
+<div class="flex-1 w-full relative rounded-xl overflow-hidden shadow-sm bg-surface-variant flex flex-col justify-end">
+<!-- Live Camera Feed -->
+<video id="camera-feed" class="absolute inset-0 w-full h-full object-cover" autoplay playsinline></video>
+<canvas id="camera-canvas" class="hidden"></canvas>
+<!-- Viewfinder Inner Border (Simulating photo edge per styling rules) -->
+<div class="absolute inset-0 w-full h-full border border-white/20 rounded-xl pointer-events-none z-10"></div>
+<!-- Overlay Caption Input Area -->
+<div class="relative z-20 w-full p-gutter pb-sm">
+<!-- Glassmorphic Input Container -->
+<div class="bg-surface/80 backdrop-blur-xl rounded-xl p-xs flex items-center shadow-sm border border-white/40">
+<div class="bg-secondary-container/10 w-full rounded-lg px-sm py-sm flex items-center gap-base">
+<span class="material-symbols-outlined text-on-surface-variant opacity-70" style="font-variation-settings: 'FILL' 0; font-size: 20px;">edit</span>
+<input id="note-input" class="w-full bg-transparent border-none p-0 focus:ring-0 font-caption-handwritten text-caption-handwritten text-on-surface placeholder:text-on-surface-variant/70" maxlength="100" placeholder="Viết nhật ký hôm nay của bạn..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Camera Controls -->
+<div class="w-full pt-lg pb-md flex justify-between items-center px-lg">
+<!-- Recent Gallery Preview -->
+<button aria-label="Open Gallery" class="w-[52px] h-[52px] rounded-lg overflow-hidden border-2 border-surface-container shadow-sm active:scale-95 transition-transform duration-150 ease-out">
+<img alt="Recent photo thumbnail" class="w-full h-full object-cover" data-alt="A small, aesthetic square thumbnail photo showing a vibrant sunset over a distant city skyline. The sky is completely filled with soft, textured clouds painted in rich pastel pink, warm peach, and deep lavender hues. The image has a slightly soft-focus, vintage film quality to it, evoking a strong sense of nostalgia and aligning with a curated, vibrant yet cozy Gen Z scrapbook visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaFNRUm7OSkGPdvYDi93AkHBKhOZ9UDDHgLk_vSH7A49Ji_Z_1DJcI46LtIt9BnoRZePf1jiFIEFT3HpGfQ0A3sHV_XD7NJEha6FhGmixi9rqCZHnl-UdWkqbX1vf7D7KAPBrH05eQ5kDC9IoN6CqrfEOhcBXq-xmaZSHG6z7FKUflxdih09sly-t024tRQfKUffz4tovbpMNgMVrOeCT494421p62vpGHV4mQ3cIeqkioiShy4WAQRoGeY4lpRxQy9MA4ASqhcgU"/>
+</button>
+<!-- Primary Shutter Button -->
+<button id="save-btn" aria-label="Take Photo" class="w-[88px] h-[88px] rounded-full flex items-center justify-center border-[4px] border-outline-variant/30 active:scale-90 transition-transform duration-200">
+<!-- Inner tactile button -->
+<div class="w-[72px] h-[72px] rounded-full bg-primary shadow-sm flex items-center justify-center relative overflow-hidden">
+<!-- Subtle inner highlight for tactile feel -->
+<div class="absolute top-0 w-full h-1/2 bg-white/10 rounded-t-full"></div>
+</div>
+</button>
+<!-- Flip Camera Action -->
+<button aria-label="Flip Camera" class="w-[52px] h-[52px] rounded-full bg-tertiary-container/30 flex items-center justify-center text-on-tertiary-container shadow-sm active:scale-95 transition-transform duration-150 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">flip_camera_ios</span>
+</button>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script src="app.js"></script>
+</body></html>

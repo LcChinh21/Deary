@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch - Create Your Identity</title>
+<!-- Google Fonts: Outfit and Be Vietnam Pro -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600&amp;family=Outfit:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdbca",
+                        "on-secondary-container": "#2b6f66",
+                        "surface-container-low": "#f1f4f6",
+                        "on-primary-container": "#5e497e",
+                        "on-surface-variant": "#4a454e",
+                        "background": "#f7fafc",
+                        "inverse-primary": "#d5bbf9",
+                        "on-secondary-fixed": "#00201c",
+                        "secondary": "#246960",
+                        "on-tertiary-container": "#6c4c3a",
+                        "secondary-fixed": "#acefe4",
+                        "primary-container": "#d6bcfa",
+                        "surface-container-high": "#e5e9eb",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#181c1e",
+                        "inverse-on-surface": "#eef1f3",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#ccc4cf",
+                        "primary": "#6a548a",
+                        "surface-container": "#ebeef0",
+                        "on-secondary-fixed-variant": "#005049",
+                        "on-primary-fixed": "#250f43",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#eabea8",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed-variant": "#513c71",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f7fafc",
+                        "on-error": "#ffffff",
+                        "on-background": "#181c1e",
+                        "tertiary": "#795745",
+                        "on-tertiary-fixed-variant": "#5f402f",
+                        "tertiary-fixed-dim": "#eabda7",
+                        "primary-fixed": "#eddcff",
+                        "surface": "#f7fafc",
+                        "primary-fixed-dim": "#d5bbf9",
+                        "surface-tint": "#6a548a",
+                        "surface-container-highest": "#e0e3e5",
+                        "secondary-fixed-dim": "#91d3c8",
+                        "on-tertiary-fixed": "#2d1508",
+                        "outline": "#7b757f",
+                        "surface-dim": "#d7dadc",
+                        "secondary-container": "#acefe4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "64px",
+                        "sm": "12px",
+                        "gutter": "16px",
+                        "container-margin": "20px",
+                        "lg": "40px",
+                        "md": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Outfit", "sans-serif"],
+                        "label-sm": ["Be Vietnam Pro", "sans-serif"],
+                        "display-lg": ["Outfit", "sans-serif"],
+                        "caption-handwritten": ["Be Vietnam Pro", "sans-serif"],
+                        "headline-lg-mobile": ["Outfit", "sans-serif"],
+                        "headline-lg": ["Outfit", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "caption-handwritten": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Ambient shadow utility specifically referencing primary tint as per guidelines */
+        .shadow-ambient {
+            box-shadow: 0 12px 40px -12px rgba(106, 84, 138, 0.15); /* Primary color tinted shadow */
+        }
+        /* Soft inner glow for glass cards */
+        .glass-inner-border {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-50 bg-surface/80 backdrop-blur-xl shadow-sm flex justify-between items-center w-full px-container-margin py-base max-w-screen-xl mx-auto">
+<div class="flex items-center">
+<span class="font-display-lg text-headline-lg-mobile text-primary tracking-tight">Stitch</span>
+</div>
+<div class="flex items-center gap-sm">
+<button aria-label="add_a_photo" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:opacity-80 transition-opacity duration-200 active:scale-95 transition-transform duration-150 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add_a_photo</span>
+</button>
+<button aria-label="notifications" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:opacity-80 transition-opacity duration-200 active:scale-95 transition-transform duration-150 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<!-- Profile avatar not strictly required for setup, leaving out for canvas focus as per rules -->
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-3xl mx-auto px-container-margin py-xl flex flex-col gap-xl pb-24">
+<!-- Header Text -->
+<div class="text-center space-y-sm">
+<h1 class="font-display-lg text-display-lg text-primary">Create your identity</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Set up your digital scrapbook presence.</p>
+</div>
+<!-- Glassmorphism Container Form -->
+<form class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-xl p-lg shadow-ambient glass-inner-border flex flex-col gap-lg relative z-10">
+<!-- Avatar Upload -->
+<div class="flex flex-col items-center gap-md">
+<button class="relative group w-32 h-32 rounded-full bg-primary-container/30 flex items-center justify-center overflow-hidden hover:bg-primary-container/50 transition-colors duration-300 shadow-sm" type="button">
+<span class="material-symbols-outlined text-4xl text-primary group-hover:scale-110 transition-transform duration-300">add</span>
+<!-- Hidden file input would go here -->
+</button>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Profile Photo</span>
+</div>
+<!-- Identity Inputs -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-sm" for="display_name">Display Name</label>
+<input class="w-full bg-secondary-container/20 border-none rounded-lg p-md font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary/50 focus:bg-secondary-container/30 transition-colors placeholder:text-on-surface-variant/40" id="display_name" placeholder="E.g. Sunday Morning Vibes" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-sm" for="username">Username</label>
+<input class="w-full bg-secondary-container/20 border-none rounded-lg p-md font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary/50 focus:bg-secondary-container/30 transition-colors placeholder:text-on-surface-variant/40" id="username" placeholder="@username" type="text"/>
+</div>
+</div>
+<!-- Bio Section with Handwritten Preview -->
+<div class="space-y-sm">
+<div class="flex justify-between items-end pl-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant" for="bio">Short Bio</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant/50">0/150</span>
+</div>
+<div class="relative">
+<textarea class="w-full bg-secondary-container/20 border-none rounded-lg p-md font-body-md text-body-md text-on-surface focus:ring-2 focus:ring-primary/50 focus:bg-secondary-container/30 transition-colors placeholder:text-on-surface-variant/40 resize-none" id="bio" maxlength="150" placeholder="Tell your story..." rows="3"></textarea>
+</div>
+<!-- Handwritten Preview -->
+<div class="p-md bg-surface-container-low/50 rounded-lg border border-outline-variant/30 mt-xs">
+<p class="font-caption-handwritten text-caption-handwritten text-on-surface-variant/80 italic">
+                        "Your bio will look like a handwritten note on your scrapbook..."
+                    </p>
+</div>
+</div>
+<!-- Mood Palette -->
+<div class="space-y-md">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-sm block">Mood Palette</label>
+<div class="flex flex-wrap gap-sm">
+<button aria-label="Select Lavender" class="w-12 h-12 rounded-full bg-primary-container shadow-sm border-2 border-surface focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-transform hover:scale-105 active:scale-95" type="button"></button>
+<button aria-label="Select Mint" class="w-12 h-12 rounded-full bg-secondary-container shadow-sm border-2 border-transparent hover:border-surface focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-transform hover:scale-105 active:scale-95" type="button"></button>
+<button aria-label="Select Peach" class="w-12 h-12 rounded-full bg-tertiary-container shadow-sm border-2 border-transparent hover:border-surface focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-transform hover:scale-105 active:scale-95" type="button"></button>
+<button aria-label="Select Neutral" class="w-12 h-12 rounded-full bg-surface-container-high shadow-sm border-2 border-transparent hover:border-surface focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-transform hover:scale-105 active:scale-95" type="button"></button>
+</div>
+</div>
+<!-- Interests Chips -->
+<div class="space-y-md">
+<label class="font-label-sm text-label-sm text-on-surface-variant pl-sm block">Interests</label>
+<div class="flex flex-wrap gap-sm">
+<!-- Selected State Example -->
+<button class="px-md py-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm transition-all hover:opacity-90 active:scale-95 flex items-center gap-xs" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+                        Photography
+                    </button>
+<!-- Unselected State Examples -->
+<button class="px-md py-xs rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all hover:bg-surface-container-highest active:scale-95" type="button">
+                        Nature
+                    </button>
+<button class="px-md py-xs rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all hover:bg-surface-container-highest active:scale-95" type="button">
+                        Coffee
+                    </button>
+<button class="px-md py-xs rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all hover:bg-surface-container-highest active:scale-95" type="button">
+                        Art
+                    </button>
+<button class="px-md py-xs rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all hover:bg-surface-container-highest active:scale-95 flex items-center justify-center border border-dashed border-outline-variant" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">add</span>
+</button>
+</div>
+</div>
+<!-- Decorative Divider (Stitch) -->
+<div class="w-full border-t-2 border-dashed border-outline-variant/30 my-sm"></div>
+<!-- Action Button -->
+<button class="w-full bg-primary text-on-primary font-headline-lg-mobile text-headline-lg-mobile py-sm rounded-xl shadow-ambient hover:bg-primary/90 active:scale-95 transition-all duration-150 flex justify-center items-center gap-sm" type="submit">
+                Enter Studio
+                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+</main>
+</body></html>

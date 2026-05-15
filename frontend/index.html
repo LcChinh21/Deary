@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch - Journal Timeline</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=Outfit:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#005049",
+                      "on-primary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#181c1e",
+                      "primary-container": "#d6bcfa",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#91d3c8",
+                      "primary-fixed-dim": "#d5bbf9",
+                      "on-error": "#ffffff",
+                      "inverse-on-surface": "#eef1f3",
+                      "on-primary-container": "#5e497e",
+                      "on-secondary-fixed": "#00201c",
+                      "surface": "#f7fafc",
+                      "secondary-container": "#acefe4",
+                      "surface-dim": "#d7dadc",
+                      "on-surface-variant": "#4a454e",
+                      "tertiary-fixed": "#ffdbca",
+                      "surface-container-highest": "#e0e3e5",
+                      "primary-fixed": "#eddcff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-low": "#f1f4f6",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#eabea8",
+                      "secondary": "#246960",
+                      "on-tertiary-fixed-variant": "#5f402f",
+                      "on-secondary-container": "#2b6f66",
+                      "surface-bright": "#f7fafc",
+                      "outline": "#7b757f",
+                      "on-primary-fixed": "#250f43",
+                      "on-background": "#181c1e",
+                      "inverse-primary": "#d5bbf9",
+                      "secondary-fixed": "#acefe4",
+                      "surface-tint": "#6a548a",
+                      "outline-variant": "#ccc4cf",
+                      "tertiary": "#795745",
+                      "on-tertiary-fixed": "#2d1508",
+                      "primary": "#6a548a",
+                      "on-error-container": "#93000a",
+                      "surface-container-high": "#e5e9eb",
+                      "surface-variant": "#e0e3e5",
+                      "surface-container": "#ebeef0",
+                      "on-tertiary-container": "#6c4c3a",
+                      "tertiary-fixed-dim": "#eabda7",
+                      "background": "#f7fafc",
+                      "inverse-surface": "#2d3133",
+                      "on-primary-fixed-variant": "#513c71"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "40px",
+                      "base": "8px",
+                      "sm": "12px",
+                      "md": "24px",
+                      "container-margin": "20px",
+                      "xs": "4px",
+                      "xl": "64px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "body-md": ["Outfit"],
+                      "caption-handwritten": ["Be Vietnam Pro"],
+                      "headline-lg-mobile": ["Outfit"],
+                      "display-lg": ["Outfit"],
+                      "headline-lg": ["Outfit"],
+                      "label-sm": ["Be Vietnam Pro"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "caption-handwritten": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        /* Custom stitch line for timeline */
+        .stitch-line {
+            background-image: linear-gradient(to bottom, transparent 50%, var(--tw-colors-primary-container) 50%);
+            background-size: 2px 16px;
+            width: 2px;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center w-full px-container-margin py-base max-w-screen-xl mx-auto">
+<div class="flex items-center gap-xs">
+<!-- Brand Logo / Title -->
+<h1 class="font-display-lg text-headline-lg-mobile text-primary dark:text-primary-fixed-dim tracking-tight">Deary</h1>
+</div>
+<div class="flex items-center gap-sm">
+<button id="add-photo-btn" class="p-2 rounded-full hover:bg-surface-variant/50 text-on-surface-variant hover:opacity-80 transition-opacity duration-200 active:scale-95 ease-out">
+</button>
+<button class="p-2 rounded-full hover:bg-surface-variant/50 text-on-surface-variant hover:opacity-80 transition-opacity duration-200 active:scale-95 ease-out relative">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full ring-2 ring-surface"></span>
+</button>
+<a href="profile.html">
+<img alt="User's digital scrapbook profile avatar" class="w-8 h-8 rounded-full object-cover ml-2 ring-1 ring-outline-variant/30 shadow-sm cursor-pointer hover:opacity-80 transition-opacity" data-alt="A close-up portrait of a young woman with a warm smile, bathed in soft, natural morning light. The image has a subtle, airy pastel tone fitting a cozy digital scrapbook aesthetic. The background is a gently blurred, bright, minimalist space, emphasizing her features." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD799oylnyt1g6GpEW1kw5JaVf1hRT_xbmfSn62O0gOBO5fA3a3_IaMWnHfbCmTe3_B1pQseSgT6zgtFZjKQEbYLHNEYPvLkNq8akogELNidzpqJVxkK3BfPaaO2rGcsukj5EUnd5UaYPcHoB4drvE1DPbes1u6cZb1KFBWrV5fn5n530d8ZCrHyByyyZWEdyxpO55ebiEIRtaD9Z3rYWLoqD7M44fwW3uWd4RopM4f-b3zHV-jh5aINCCPis-D0We3Pax3MZXdCzI"/>
+</a>
+</div>
+</div>
+</header>
+<div class="flex flex-1 max-w-screen-xl mx-auto w-full relative">
+<!-- SideNav (Desktop) -->
+<aside class="hidden md:flex flex-col w-[240px] fixed h-[calc(100vh-80px)] py-lg px-container-margin sticky top-[80px]">
+<nav class="flex flex-col gap-sm">
+<a class="flex items-center gap-md px-4 py-3 bg-primary-container/40 text-on-primary-container rounded-full transition-colors active:scale-95 duration-150" href="index.html">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="font-label-sm text-label-sm font-bold tracking-wider uppercase">Journal</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-variant/30 hover:text-primary rounded-full transition-colors active:scale-95 duration-150" href="discover.html">
+<span class="material-symbols-outlined text-[24px]">explore</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase">Discover</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-variant/30 hover:text-primary rounded-full transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]">temp_preferences_custom</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase">Memories</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-variant/30 hover:text-primary rounded-full transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[24px]">style</span>
+<span class="font-label-sm text-label-sm tracking-wider uppercase">Studio</span>
+</a>
+</nav>
+<div class="mt-auto pb-lg">
+<button id="new-entry-btn" class="w-full flex items-center justify-center gap-2 bg-primary text-on-primary rounded-full py-3 px-6 shadow-[0_8px_16px_rgba(106,84,138,0.2)] hover:opacity-90 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined">edit_document</span>
+<span class="font-label-sm text-label-sm">New Entry</span>
+</button>
+</div>
+</aside>
+<!-- Main Feed Canvas -->
+<main class="flex-1 w-full pb-32 md:pb-lg">
+<div class="max-w-[600px] mx-auto w-full px-container-margin py-xl relative">
+<!-- Central Timeline Stitch (Background) -->
+<div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 stitch-line z-0 opacity-40"></div>
+<!-- Feed Content -->
+<div id="journal-feed" class="relative z-10 flex flex-col gap-xl">
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-sm pb-safe bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl shadow-[0_-4px_12px_rgba(106,84,138,0.05)] rounded-t-xl">
+<a id="nav-btn-mobile" class="flex flex-col items-center justify-center bg-primary-container/40 text-on-primary-container rounded-full px-5 py-1.5 active:scale-90 transition-transform duration-200" href="add.html" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">add_a_photo</span>
+<span class="font-label-sm text-label-sm mt-0.5">Thêm mới</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors active:scale-90 duration-200" href="discover.html" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+<span class="material-symbols-outlined text-[24px]">explore</span></span>
+<span class="font-label-sm text-label-sm mt-0.5">Discover</span>
+</a>
+<!-- Inactive Tab -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors active:scale-90 duration-200" href="profile.html" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+<span class="material-symbols-outlined text-[24px]">temp_preferences_custom</span>
+<span class="font-label-sm text-label-sm mt-0.5">Memories</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-2 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors active:scale-90 duration-200" href="#" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+<span class="material-symbols-outlined text-[24px]">style</span>
+<span class="font-label-sm text-label-sm mt-0.5">Studio</span>
+</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+<script src="app.js"></script>
+</body></html>
